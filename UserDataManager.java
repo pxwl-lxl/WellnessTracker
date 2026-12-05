@@ -5,11 +5,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
 
-
-//  READ AT THE BOTTOM!!
-//  CURRENT PROBLEMS
-public class writer
-
+public class UserDataManager
 
 {
 
@@ -47,7 +43,6 @@ public class writer
 
             System.out.println("\nData saved successfully!");
                 
-        
         }
         catch (IOException e)
         {
@@ -55,8 +50,6 @@ public class writer
             System.out.println("Attempted path: " + new File("Data", WellnessTracker.studentID.toUpperCase().trim() + ".txt").getAbsolutePath());
         }
     }
-
-
 
     //AMO NI ATON NGA WAY PARA MA LOAD ANG SAVE TA
     public static void Read()
@@ -141,17 +134,3 @@ public class writer
     }
 
 }
-
-//  SO FAR GOODS NA IBAN 
-//  NEED NALANG MA FIX ANG SAVING
-//  PROBLEM:
-//  EVERYTIME MAG SULOD ANG SAVED NA USER GA LIWAT SA PUNO ANA DATA
-//  NEED MAKA UBRA SANG WAY TO WRITE THE DATA IN ITS SPECIFIC LINE OF TEXT
-//  FOR EXAMPLE IF MABUTANG KAW SANG SLEEP GOAL MO
-//  SLEEP GOAL LANG MA CHANGE INDI ANG TANAN NGA DATA
-
-//  I SUGGEST SEARCH KAMO ABOUT FILEWRITE AND OTHERS, REFER LANG SA GIN IMPORT KO.
-//  LANTAW MAN KAMO VIDEOS IF WANT NIYU, BUT WALA VIBE CODE.
-
-//  I RECOMMEND NGA MAG UBRA SANG COPY KA SCRIPT KO NGANI AS BACK UP JUST INCASE NEED MO MAG LIWAT.
-//  YELLOW LINES ARE FINE, WARNING LANG NA SILA BUT NOT AN ERROR.

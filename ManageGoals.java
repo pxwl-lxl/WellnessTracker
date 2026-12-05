@@ -8,22 +8,39 @@ public class ManageGoals {
             WellnessTracker.clearScreen();
             WellnessTracker.longLine();
             WellnessTracker.longUpperLine();
-            System.out.println(WellnessTracker.CYAN + "║                                                 MANAGE GOALS                                                      ║" + WellnessTracker.RESET);
+            System.out.println("║                                                 MANAGE GOALS                                                      ║");
             WellnessTracker.longMiddleLine();
-            System.out.println(WellnessTracker.CYAN + "║                                                                                                                   ║" + WellnessTracker.RESET);
-            System.out.println(WellnessTracker.CYAN + "║                                                                                                                   ║" + WellnessTracker.RESET);
-            System.out.println(WellnessTracker.CYAN + "║                                                                                                                   ║" + WellnessTracker.RESET);
-            System.out.printf(WellnessTracker.CYAN + "║ Sleep goal:          %4.1f Hours                                                                                   ║%n", WellnessTracker.sleepGoal);
-            System.out.printf(WellnessTracker.CYAN + "║ Exercise goal:      %4d Minutes                                                                                  ║%n" + WellnessTracker.RESET, WellnessTracker.exerciseGoal);
-            System.out.printf(WellnessTracker.CYAN + "║ Water intake goal:  %5.1f Liters                                                                                  ║%n" + WellnessTracker.RESET, WellnessTracker.waterGoal);
-            System.out.println(WellnessTracker.CYAN + "║                                                                                                                   ║" + WellnessTracker.RESET);
-            System.out.println(WellnessTracker.CYAN + "║                                                                                                                   ║" + WellnessTracker.RESET);
-            System.out.println(WellnessTracker.CYAN + "║                                                                                                                   ║" + WellnessTracker.RESET);
+            System.out.println("║                                                                                                                   ║");
+            System.out.println("║                                                                                                                   ║");
+            System.out.println("║ +------------------- SLEEP GOAL --------------------+                                                             ║");
+            System.out.println("║ ║ ▐ ▄▄                                              ║                                                             ║");
+            System.out.println("║ ║ ▐█████████                                        ║                                                             ║");
+            System.out.printf("║ ║ ▐        ▐        %4.1f Hours                      ║                                                             ║%n", WellnessTracker.sleepGoal);
+            System.out.println("║ ║                                                   ║                                                             ║");
+            System.out.println("║ +---------------------------------------------------+                                                             ║");
+            System.out.println("║                                                                                                                   ║");
+            System.out.println("║ +------------------ EXERCISE GOAL ------------------+                                                             ║");
+            System.out.println("║ ║                                                   ║                                                             ║");
+            System.out.println("║ ║ ▄██       ██▄                                     ║                                                             ║");
+            System.out.printf("║ ║ ███▀▀▀▀▀▀▀███    %4d Minutes                     ║                                                             ║%n", WellnessTracker.exerciseGoal);
+            System.out.println("║ ║  ▀▀       ▀▀                                      ║                                                             ║");
+            System.out.println("║ +---------------------------------------------------+                                                             ║");
+            System.out.println("║                                                                                                                   ║");
+            System.out.println("║ +------------------- WATER GOAL --------------------+                                                             ║");
+            System.out.println("║ ║  ▄      ▄                                         ║                                                             ║");
+            System.out.println("║ ║  █▓░▓▓▓▓█                                         ║                                                             ║");
+            System.out.printf("║ ║   █▓░▓▓█         %5.1f Liters                     ║                                                             ║%n", WellnessTracker.waterGoal);
+            System.out.println("║ ║    ▀▀▀▀                                           ║                                                             ║");
+            System.out.println("║ +---------------------------------------------------+                                                             ║");
+            System.out.println("║                                                                                                                   ║");
+            System.out.println("║                                                                                                                   ║");
             WellnessTracker.longMiddleLine();
-            System.out.println(WellnessTracker.CYAN + "║ [1] Update Sleep Goal                                                                                             ║" + WellnessTracker.RESET);
-            System.out.println(WellnessTracker.CYAN + "║ [2] Update Exercise Goal                                                                                          ║" + WellnessTracker.RESET);
-            System.out.println(WellnessTracker.CYAN + "║ [3] Update Water Goal                                                                                             ║" + WellnessTracker.RESET);
-            System.out.println(WellnessTracker.CYAN + "║ [0] Back to Main Menu                                                                                             ║" + WellnessTracker.RESET);
+            System.out.println("║                                                       MENU                                                        ║");
+            WellnessTracker.longMiddleLine();
+            System.out.println("║ [1] Update Sleep Goal                                                                                             ║");
+            System.out.println("║ [2] Update Exercise Goal                                                                                          ║");
+            System.out.println("║ [3] Update Water Goal                                                                                             ║");
+            System.out.println("║ [0] Back to Main Menu                                                                                             ║");
             WellnessTracker.longLowerLine();
             WellnessTracker.longLine();
 
@@ -56,7 +73,7 @@ public class ManageGoals {
         }
 
         WellnessTracker.sleepGoal = choice;
-        writer.Update();
+        UserDataManager.Update();
 
         System.out.println("\nSleep goal updated!");
         return WellnessTracker.sleepGoal;
@@ -73,7 +90,7 @@ public class ManageGoals {
         }
 
         WellnessTracker.exerciseGoal = choice;
-        writer.Update();
+        UserDataManager.Update();
 
         System.out.println("\nExercise goal updated!");
         return WellnessTracker.exerciseGoal;
@@ -90,7 +107,7 @@ public class ManageGoals {
         }
 
         WellnessTracker.waterGoal = choice;
-        writer.Update();
+        UserDataManager.Update();
 
         System.out.println("\nWater goal updated!");
         return WellnessTracker.waterGoal;

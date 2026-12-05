@@ -1,0 +1,8 @@
+Name: PAUL
+ID: 20
+Sleep: 24.0
+SleepGoal: 8.0
+Exercise: 1440
+ExerciseGoal: 60
+Water: 100.0
+WaterGoal: 2.0

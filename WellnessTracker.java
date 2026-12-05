@@ -1,7 +1,7 @@
 
 // -----------------------------------------------------------------
 // Current Version: 1.3.0 (https://github.com/pxwl-lxl/WellnessTracker.git)
-// Last commit: 11/25/26 7:19 AM
+// Last commit: 12/5/26 5:56 AM
 // -----------------------------------------------------------------
 import java.util.Scanner;
 import java.time.LocalDate;
@@ -22,7 +22,7 @@ public class WellnessTracker {
     static int exercise = 0;
     static double water = 0.0;
 
-    // Initial wellness goals (I-research ang recommended)
+    // Initial wellness goals
     static double sleepGoal = 8;
     static int exerciseGoal = 60;
     static double waterGoal = 2;
@@ -49,35 +49,31 @@ public class WellnessTracker {
         do {
             clearScreen();
             
-            mainMenu(); // Jymrel
+            mainMenu();
             choice = enterChoice();
 
             switch (choice) {
 
                 case 1:
-                    ManageDailyRecords.manageDailyRecords(); // Jymrel
+                    ManageDailyRecords.manageDailyRecords();
                     break;
                 case 2:
-                    ViewWellnessReports.viewWellnessReports(); // Lourence
+                    ManageGoals.manageGoals();
                     break;
                 case 3:
-                    ManageGoals.manageGoals(); // Paul
+                    ViewAchievements.viewAchievements();
                     break;
                 case 4:
-                    ViewAchievements.viewAchievements(); // Paul
+                    StudentProfile.studentProfile();
                     break;
                 case 5:
-                    StudentProfile.studentProfile(); // Paul
+                    WellnessGuide.wellnessGuide();
                     break;
                 case 6:
-                    WellnessGuide.wellnessGuide(); // Jymrel
-                    break;
-                case 7:
-                    ResetAllData.resetAllData(); // Paul
+                    ResetAllData.resetAllData();
                     break;
                 case 0:
-                    // exit(); // wala pa. ma create ako UI for this - paul
-                    System.out.println("\nThank you for our Wellness Tracker!");
+                    System.out.println("\nThank you for using our Wellness Tracker!");
                     break;
 
                 default:
@@ -105,32 +101,32 @@ public class WellnessTracker {
 
     static void longUpperLine() { // Long upper line
         border = "╔" + "═".repeat(115) + "╗";
-        System.out.println(CYAN + border + RESET);
+        System.out.println(CYAN + border);
     }
 
     static void longLowerLine() { // Long lower line
         border = "╚" + "═".repeat(115) + "╝";
-        System.out.println(CYAN + border + RESET);
+        System.out.println(CYAN + border);
     }
 
     static void longMiddleLine() { // Long middle line
         border = "╠" + "═".repeat(115) + "╣";
-        System.out.println(CYAN + border + RESET);
+        System.out.println(CYAN + border);
     }
 
     static void upperLine() { // Short upper line 
         border = "╔" + "═".repeat(55) + "╗";
-        System.out.println(CYAN + border + "   " + border + RESET);
+        System.out.println(CYAN + border + "   " + border);
     }
 
     static void middleLine() { // Short middle line
         border = "╠" + "═".repeat(55) + "╣";
-        System.out.println(CYAN + border + "   " + border + RESET);
+        System.out.println(CYAN + border + "   " + border);
     }
 
     static void lowerLine() { // Short lower line
         border = "╚" + "═".repeat(55) + "╝";
-        System.out.println(CYAN + border + "   " + border + RESET);
+        System.out.println(CYAN + border + "   " + border);
     }
 
     // Reusable enter your choice
@@ -171,9 +167,9 @@ public class WellnessTracker {
     public static void displayWelcomeHeader() {
         longLine();
         upperLine();
-        System.out.println(CYAN + "║                                                       ║   ║                                                       ║");
-        System.out.println(CYAN + "║                   Wellness Tracker                    ║   ║   THE LEGENDARY PROGRAMMERS THAT MADE IT POSSIBLE!    ║");
-        System.out.println(CYAN + "║                                                       ║   ║                                                       ║" + RESET);
+        System.out.println("║                                                       ║   ║                                                       ║");
+        System.out.println("║                   Wellness Tracker                    ║   ║   THE LEGENDARY PROGRAMMERS THAT MADE IT POSSIBLE!    ║");
+        System.out.println("║                                                       ║   ║                                                       ║");
         lowerLine();
     }
 
@@ -181,13 +177,20 @@ public class WellnessTracker {
         while (true) {
             longLine();
             upperLine();
-            System.out.print(CYAN + "║                                                       ║   ║                                                       ║\n");
-            System.out.print(CYAN + "║                                                       ║   ║  - Lourence Jun P. Animas   (   Roles   )             ║\n");
-            System.out.print(CYAN + "║                    app logo                           ║   ║  - Paul Angelo P. Binbinon  (   Roles   )             ║\n");
-            System.out.print(CYAN + "║                                                       ║   ║  - Joshua Redel A. Busloy   (   Roles   )             ║\n");
-            System.out.print(CYAN + "║                                                       ║   ║  - Jymrel A. Canubida       (   Roles   )             ║\n");
-            System.out.print(CYAN + "║                                                       ║   ║  - Jayve Sean Delfin        (   Roles   )             ║\n");
-            System.out.print(CYAN + "║                                                       ║   ║                                                       ║\n");
+            System.out.print("║                                                       ║   ║                                                       ║\n");
+            System.out.print("║                        wvwVWVWvwv                                                    ║   ║  - Lourence Jun P. Animas   (   Roles   )             ║\n");
+            System.out.print("║                    vwvwVWVWVWVWvwvw                           ║   ║  - Paul Angelo P. Binbinon  (   Roles   )             ║\n");
+            System.out.print("║                    vwVWVW     .    VWVWvw                                   ║   ║  - Joshua Redel A. Busloy   (   Roles   )             ║\n");
+            System.out.print("║                     vwVW      ./|\\,     VWvw                                  ║   ║  - Jymrel A. Canubida       (   Roles   )             ║\n");
+            System.out.print("║                        wVW       <-=O=->      VWv                               ║   ║  - Jayve Sean Delfin        (   Roles   )             ║\n");
+            System.out.print("║                          wVW  /\\     '\\|/`     /\\  VWv                   ║   ║                                                       ║\n");
+            System.out.print("║                          wVW  /  \\      '      /  \\  VWv                  ║   ║                                                       ║\n");
+            System.out.print("║                      wVW  \\_  \\    ___    /  _/  VWv                  ║   ║                                                       ║\n");
+            System.out.print("║                      wVW   \\_  \\  /   \\  /  _/   VWv                  ║   ║                                                       ║\n");
+            System.out.print("║                       wVW    \\_  \\/     \\/  _/    VWv                  ║   ║                                                       ║\n"); 
+            System.out.print("║                       wVW    \\_     /\\    _/    VWv                  ║   ║                                                       ║\n"); 
+            System.out.print("║                      vwVWV          WVWvw                ║   ║                                                       ║\n"); 
+            System.out.print("║                      vwVWVWVWVWVWVWvw                ║   ║                                                       ║\n"); 
             lowerLine();
             longLine();
             System.out.print("Enter Your Username: ");
@@ -233,9 +236,9 @@ public class WellnessTracker {
         // Check if the user file exists, if not mahimo bag-o nga file para sa user
         File userFile = new File("Data/" + studentID.toUpperCase().trim() + ".txt");
         if (userFile.exists()) {
-            writer.Read();
+            UserDataManager.Read();
         } else {
-            writer.Write();
+            UserDataManager.Write();
         }
     }
 
@@ -246,42 +249,39 @@ public class WellnessTracker {
 
         longLine();
         longUpperLine();
-        System.out.println(CYAN + "║                                            STUDENT WELLNESS TRACKER                                               ║" + RESET);
-        System.out.println(CYAN + "║                                           Your Health, Your Progress                                              ║" + RESET);
+        System.out.println("║                                            STUDENT WELLNESS TRACKER                                               ║");
+        System.out.println("║                                           Your Health, Your Progress                                              ║");
         longMiddleLine();
-        System.out.printf(CYAN + "║ Student: %-22.20s                                                                Date: %-12s ║%n" + RESET, name, formattedDate);
-        System.out.printf(CYAN + "║ Student ID: %-38.9s                                                                ║%n" + RESET, studentID);
+        System.out.printf("║ Student: %-22.20s                                                                Date: %-12s ║%n", name, formattedDate);
+        System.out.printf("║ Student ID: %-38.9s                                                                ║%n", studentID);
         longMiddleLine();
-        System.out.println(CYAN + "║                                                 TODAY'S STATS                                                     ║" + RESET);
-        System.out.println(CYAN + "║                                                                                                                   ║" + RESET);
-        System.out.println(CYAN + "║ +----------------------+  +----------------------+                                                                ║    " + RESET);
-        System.out.println(CYAN + "║ ║    WELLNESS SCORE    ║  ║    SLEEP DURATION    ║                                                                ║    " + RESET);
-        System.out.printf(CYAN + "║ ║     %3d / 100        ║  ║  %4.1f / %4.1f Hours   ║                                                                ║   %n" + RESET, CalculateScore.calculateScore(), sleep, sleepGoal);
-        System.out.println(CYAN + "║ +----------------------+  +----------------------+                                                                ║");
-        System.out.println(CYAN + "║                                                                                                                   ║");
-        System.out.println(CYAN + "║ +----------------------+  +----------------------+                                                                ║");
-        System.out.println(CYAN + "║ ║    EXERCISE TIME     ║  ║     WATER INTAKE     ║                                                                ║");
-        System.out.printf(CYAN + "║ ║ %4d /%4d Minutes   ║  ║ %5.1f /%5.1f Liters  ║                                                                ║%n" + RESET, exercise, exerciseGoal, water, waterGoal);
-        System.out.println(CYAN + "║ +----------------------+  +----------------------+                                                                ║" + RESET);
-        System.out.println(CYAN + "║                                                                                                                   ║" + RESET);
-        System.out.println(CYAN + "║                                                                                                                   ║" + RESET);
-        System.out.println(CYAN + "║                                                                                                                   ║" + RESET);
-        System.out.println(CYAN + "║                                                                                                                   ║" + RESET);
-        System.out.println(CYAN + "║                                                                                                                   ║" + RESET);
-        System.out.println(CYAN + "║                                                                                                                   ║" + RESET);
-        System.out.println(CYAN + "║                                                                                                                   ║" + RESET);
-        System.out.println(CYAN + "║                                                                                                                   ║" + RESET);
+        System.out.println("║                                                 TODAY'S STATS                                                     ║");
+        System.out.println("║                                                                                                                   ║");
+        System.out.println("║   +------------------ WELLNESS SCORE -----------------+   +------------------ SLEEP DURATION -----------------+   ║");
+        System.out.println("║   ║ ▄███▄███▄                                         ║   ║ ▐ ▄▄                                              ║   ║");
+        System.out.println("║   ║ ▀███████▀                                         ║   ║ ▐█████████                                        ║   ║");
+        System.out.printf("║   ║   ▀███▀            %3d / 100                      ║   ║ ▐        ▐       %4.1f / %4.1f Hours                ║   ║%n", CalculateScore.calculateScore(), sleep, sleepGoal);
+        System.out.println("║   ║     ▀                                             ║   ║                                                   ║   ║");
+        System.out.println("║   +---------------------------------------------------+   +---------------------------------------------------+   ║");
+        System.out.println("║                                                                                                                   ║");
+        System.out.println("║   +------------------ EXERCISE TIME ------------------+   +------------------ WATER INTAKE -------------------+   ║");
+        System.out.println("║   ║                                                   ║   ║  ▄      ▄                                         ║   ║");
+        System.out.println("║   ║ ▄██       ██▄                                     ║   ║  █▓░▓▓▓▓█                                         ║   ║");
+        System.out.printf("║   ║ ███▀▀▀▀▀▀▀███  %4d /%4d Minutes                 ║   ║   █▓░▓▓█        %5.1f /%5.1f Liters               ║   ║%n", exercise, exerciseGoal, water, waterGoal);
+        System.out.println("║   ║  ▀▀       ▀▀                                      ║   ║    ▀▀▀▀                                           ║   ║");
+        System.out.println("║   +---------------------------------------------------+   +---------------------------------------------------+   ║");
+        System.out.println("║                                                                                                                   ║");
+        System.out.println("║                                                                                                                   ║");
         longMiddleLine();
-        System.out.println(CYAN + "║                                                   MAIN MENU                                                       ║" + RESET);
+        System.out.println("║                                                       MENU                                                        ║");
         longMiddleLine();
-        System.out.println(CYAN + "║ [1] Manage Daily Records                                                                                          ║" + RESET);
-        System.out.println(CYAN + "║ [2] View Wellness Reports                                                                                         ║" + RESET);
-        System.out.println(CYAN + "║ [3] Manage Goals                                                                                                  ║" + RESET);
-        System.out.println(CYAN + "║ [4] View Achievements                                                                                             ║" + RESET);
-        System.out.println(CYAN + "║ [5] Student Profile                                                                                               ║" + RESET);
-        System.out.println(CYAN + "║ [6] Wellness Guide                                                                                                ║" + RESET);
-        System.out.println(CYAN + "║ [7] Reset All Data                                                                                                ║" + RESET);
-        System.out.println(CYAN + "║ [0] Exit                                                                                                          ║" + RESET);
+        System.out.println("║ [1] Manage Daily Records                                                                                          ║");
+        System.out.println("║ [2] Manage Goals                                                                                                  ║");
+        System.out.println("║ [3] View Achievements                                                                                             ║");
+        System.out.println("║ [4] Student Profile                                                                                               ║");
+        System.out.println("║ [5] Wellness Guide                                                                                                ║");
+        System.out.println("║ [6] Reset All Data                                                                                                ║");
+        System.out.println("║ [0] Exit                                                                                                          ║");
         longLowerLine();
         longLine();
     }

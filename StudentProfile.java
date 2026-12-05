@@ -8,14 +8,18 @@ public class StudentProfile {
             WellnessTracker.clearScreen();
             WellnessTracker.longLine();
             WellnessTracker.longUpperLine();
-            System.out.println(WellnessTracker.CYAN + "║                                                  STUDENT PROFILE                                                  ║");
+            System.out.println("║                                                  STUDENT PROFILE                                                  ║");
             WellnessTracker.longMiddleLine();
-            System.out.printf(WellnessTracker.CYAN + "║ Name: %-44.20s                                                                ║%n", WellnessTracker.name);
-            System.out.printf(WellnessTracker.CYAN + "║ Student ID: %-38.9s                                                                ║%n", WellnessTracker.studentID);
+            System.out.println("║                                                                                                                   ║");
+            System.out.println("║                                                                                                                   ║");
+            System.out.printf("║ Name: %-44.20s                                                                ║%n", WellnessTracker.name);
+            System.out.printf("║ Student ID: %-38.9s                                                                ║%n", WellnessTracker.studentID);
+            System.out.println("║                                                                                                                   ║");
+            System.out.println("║                                                                                                                   ║");
             WellnessTracker.longMiddleLine();
-            System.out.println(WellnessTracker.CYAN + "║ [1] Change Name                                                                                                   ║");
-            System.out.println(WellnessTracker.CYAN + "║ [2] Change Student ID                                                                                             ║");
-            System.out.println(WellnessTracker.CYAN + "║ [0] Back to Main Menu                                                                                             ║");
+            System.out.println("║ [1] Change Name                                                                                                   ║");
+            System.out.println("║ [2] Change Student ID                                                                                             ║");
+            System.out.println("║ [0] Back to Main Menu                                                                                             ║");
             WellnessTracker.longLowerLine();
             WellnessTracker.longLine();
 
@@ -58,7 +62,7 @@ public class StudentProfile {
 
                 if (valid) {
                     WellnessTracker.name = newName;
-                    writer.Update();
+                    UserDataManager.Update();
                     System.out.println("\nName updated successfully!");
                     break;
                 }

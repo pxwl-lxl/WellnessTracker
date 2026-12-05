@@ -1,6 +1,5 @@
 public class CalculateScore {
-    // Sleep, Exercise, Water Intake. Add Sleep 35 + Exercise 35 + Hydration 30 =
-    // 100
+
     static int calculateScore() {
 
         double sleepRatio = 0.0;
@@ -47,12 +46,5 @@ public class CalculateScore {
         }
 
         return totalWellnessScore;
-
-        // ManageDailyRecords.updateSleep(); / ManageGoals.updateSleepGoal(); //hours
-
-        // ManageDailyRecords.updateExercise(); / ManageGoals.updateExerciseGoal();
-        // //minutes
-
-        // ManageDailyRecords.updateWater(); / ManageGoals.updateWaterGoal(); //liters
     }
 }

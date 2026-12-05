@@ -5,19 +5,24 @@ public class ViewAchievements {
         WellnessTracker.clearScreen();
         WellnessTracker.longLine();
         WellnessTracker.longUpperLine();
-        System.out.println(WellnessTracker.CYAN + "║                                               MAIN ACHIEVEMENTS                                                   ║" + WellnessTracker.CYAN);
+        System.out.println("║                                            DAILY GOAL ACHIEVEMENTS                                                ║");
         WellnessTracker.longMiddleLine();
-        System.out.printf(WellnessTracker.CYAN + "║ %-50s                                                                ║%n" + WellnessTracker.RESET, mainAchievementsSleep());
-        System.out.printf(WellnessTracker.CYAN + "║ %-50s                                                                ║%n" + WellnessTracker.RESET, mainAchievementsExercise());
-        System.out.printf(WellnessTracker.CYAN + "║ %-50s                                                                ║%n" + WellnessTracker.RESET, mainAchievementsWater());
+        System.out.println("║                                                                                                                   ║");
+        System.out.println("║                                                                                                                   ║");
+        System.out.printf("║ %-100s              ║%n", mainAchievementsSleep());
+        System.out.printf("║ %-100s              ║%n", mainAchievementsExercise());
+        System.out.printf("║ %-100s              ║%n", mainAchievementsWater());
+        System.out.println("║                                                                                                                   ║");
+        System.out.printf("║ %-100s              ║%n", achievementSleep());
+        System.out.printf("║ %-100s              ║%n", achievementExercise());
+        System.out.printf("║ %-100s              ║%n", achievementWater());
+        System.out.printf("║ %-100s              ║%n", mainAchievementsWellnessScore());
+        System.out.println("║                                                                                                                   ║");
+        System.out.println("║                                                                                                                   ║");
         WellnessTracker.longMiddleLine();
-        System.out.println(WellnessTracker.CYAN + "║                                            DAILY GOAL ACHIEVEMENTS                                                ║" + WellnessTracker.RESET);
+        System.out.println("║                                                       MENU                                                        ║");
         WellnessTracker.longMiddleLine();
-        System.out.printf(WellnessTracker.CYAN + "║ %-50s                                                                ║%n" + WellnessTracker.RESET, achievementSleep());
-        System.out.printf(WellnessTracker.CYAN + "║ %-50s                                                                ║%n" + WellnessTracker.RESET, achievementExercise());
-        System.out.printf(WellnessTracker.CYAN + "║ %-50s                                                                ║%n" + WellnessTracker.RESET, achievementWater());
-        WellnessTracker.longMiddleLine();
-        System.out.println(WellnessTracker.CYAN + "║ [0] Back to Main Menu                                                                                             ║" + WellnessTracker.RESET);
+        System.out.println("║ [0] Back to Main Menu                                                                                             ║");
         WellnessTracker.longLowerLine();
         WellnessTracker.longLine();
 
@@ -27,54 +32,61 @@ public class ViewAchievements {
     static String achievementSleep() {
 
         if (WellnessTracker.sleep >= WellnessTracker.sleepGoal) {
-            return "[V] Sleep Goal Completed";
+            return "Sweet Dreams        [Completed]     Finish your sleep goal to unlock.";
         } else {
-            return "[X] Sleep Goal Not Completed";
+            return "Sweet Dreams        [Not Completed] Finish your sleep goal to unlock.";
         }
     }
 
     static String achievementExercise() {
 
         if (WellnessTracker.exercise >= WellnessTracker.exerciseGoal) {
-            return "[V] Exercise Goal Completed";
+            return "Daily Warrior       [Completed]     Finish your execise goal to unlock.";
         } else {
-            return "[X] Execise Goal Not Completed";
+            return "Daily Warrior       [Not Completed] Finish your execise goal to unlock.";
         }
     }
 
     static String achievementWater() {
 
         if (WellnessTracker.water >= WellnessTracker.waterGoal) {
-            return "[V] Water Goal Completed";
+            return "Aqua Beginner       [Completed]     Finish your water goal to unlock.";
         } else {
-            return "[X] Water Goal Not Completed";
+            return "Aqua Beginner       [Not Completed] Finish your water goal to unlock.";
         }
     }
 
     static String mainAchievementsSleep() {
 
         if (WellnessTracker.sleep > WellnessTracker.sleepGoal) {
-            return "[V] Achieved: No Phantoms Tonight";
+            return "Dream Guardian      [Completed]     Surpass your sleep goal to unlock.";
         } else {
-            return "[X] Surpass your daily sleep goal to unlock.";
+            return "Dream Guardian      [Not Completed] Surpass your sleep goal to unlock.";
         }
     }
 
     static String mainAchievementsExercise() {
 
         if (WellnessTracker.exercise > WellnessTracker.exerciseGoal) {
-            return "[V] Achieved: Overkill";
+            return "Iron Will           [Completed]     Surpass your exercise goal to unlock.";
         } else {
-            return "[X] Surpass your daily exercise goal to unlock.";
+            return "Iron Will           [Not Completed] Surpass your exercise goal to unlock.";
         }
     }
 
     static String mainAchievementsWater() {
 
         if (WellnessTracker.water > WellnessTracker.waterGoal) {
-            return "[V] Achieved: Potion of Water Breathing";
+            return "Hydration Hero      [Completed]     Surpass your water goal to unlock.";
         } else {
-            return "[X] Surpass your daily water goal to unlock.";
+            return "Hydration Hero      [Not Completed] Surpass your water goal to unlock.";
         }
     }
+    static String mainAchievementsWellnessScore() { 
+        if (CalculateScore.calculateScore() >= 100) {
+            return "Wellness Master     [Completed]     Achieve a wellness score of 100 to unlock.";
+        } else {
+            return "Wellness Master     [Not Completed] Achieve a wellness score of 100 to unlock.";
+        }
+    }  
 }
