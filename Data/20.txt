@@ -1,8 +1,8 @@
-Name: PAUL
+Name: BINBINON
 ID: 20
-Sleep: 24.0
+Sleep: 0.0
 SleepGoal: 8.0
-Exercise: 1440
+Exercise: 0
 ExerciseGoal: 60
-Water: 100.0
+Water: 0.0
 WaterGoal: 2.0

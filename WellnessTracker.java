@@ -168,7 +168,7 @@ public class WellnessTracker {
         longLine();
         upperLine();
         System.out.println("║                                                       ║   ║                                                       ║");
-        System.out.println("║                   Wellness Tracker                    ║   ║   THE LEGENDARY PROGRAMMERS THAT MADE IT POSSIBLE!    ║");
+        System.out.println("║                    Wellness Tracker                   ║   ║   THE LEGENDARY PROGRAMMERS THAT MADE IT POSSIBLE!    ║");
         System.out.println("║                                                       ║   ║                                                       ║");
         lowerLine();
     }
@@ -177,20 +177,24 @@ public class WellnessTracker {
         while (true) {
             longLine();
             upperLine();
-            System.out.print("║                                                       ║   ║                                                       ║\n");
-            System.out.print("║                        wvwVWVWvwv                                                    ║   ║  - Lourence Jun P. Animas   (   Roles   )             ║\n");
-            System.out.print("║                    vwvwVWVWVWVWvwvw                           ║   ║  - Paul Angelo P. Binbinon  (   Roles   )             ║\n");
-            System.out.print("║                    vwVWVW     .    VWVWvw                                   ║   ║  - Joshua Redel A. Busloy   (   Roles   )             ║\n");
-            System.out.print("║                     vwVW      ./|\\,     VWvw                                  ║   ║  - Jymrel A. Canubida       (   Roles   )             ║\n");
-            System.out.print("║                        wVW       <-=O=->      VWv                               ║   ║  - Jayve Sean Delfin        (   Roles   )             ║\n");
-            System.out.print("║                          wVW  /\\     '\\|/`     /\\  VWv                   ║   ║                                                       ║\n");
-            System.out.print("║                          wVW  /  \\      '      /  \\  VWv                  ║   ║                                                       ║\n");
-            System.out.print("║                      wVW  \\_  \\    ___    /  _/  VWv                  ║   ║                                                       ║\n");
-            System.out.print("║                      wVW   \\_  \\  /   \\  /  _/   VWv                  ║   ║                                                       ║\n");
-            System.out.print("║                       wVW    \\_  \\/     \\/  _/    VWv                  ║   ║                                                       ║\n"); 
-            System.out.print("║                       wVW    \\_     /\\    _/    VWv                  ║   ║                                                       ║\n"); 
-            System.out.print("║                      vwVWV          WVWvw                ║   ║                                                       ║\n"); 
-            System.out.print("║                      vwVWVWVWVWVWVWvw                ║   ║                                                       ║\n"); 
+            System.out.print(CYAN + "║███████████████████████████████████████████████████████║   ║███████████████████████████████████████████████████████║\n");
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n");
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█  - Lourence Jun P. Animas                           █║\n");
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓      .      ▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n");
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓      ./|\\,      ▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█  - Paul Angelo P. Binbinon                          █║\n");
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓       <-=O=->       ▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n");
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓  /\\     '\\|/`     /\\  ▓▓▓▒▒▒▒▒▒▒▒▒▒▒█║   ║█  - Joshua Redel A. Busloy                           █║\n");
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓  /  \\      '      /  \\  ▓▓▓▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n");
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓  \\_  \\    ___    /  _/  ▓▓▓▒▒▒▒▒▒▒▒▒▒█║   ║█  - Jymrel A. Canubida                               █║\n");
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓   \\_  \\  /   \\  /  _/   ▓▓▓▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n");
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓    \\_  \\/     \\/  _/    ▓▓▓▒▒▒▒▒▒▒▒▒▒█║   ║█  - Jayve Sean Delfin                                █║\n"); 
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓    \\_     /\\    _/    ▓▓▓▒▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n"); 
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓    \\_   /  \\  _/    ▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n"); 
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓    \\ _/    \\_/    ▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n"); 
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓               ▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n"); 
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n"); 
+            System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n");
+            System.out.print(CYAN + "║███████████████████████████████████████████████████████║   ║███████████████████████████████████████████████████████║\n");
             lowerLine();
             longLine();
             System.out.print("Enter Your Username: ");

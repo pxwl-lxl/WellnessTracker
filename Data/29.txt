@@ -1,0 +1,8 @@
+Name: BINBINON
+ID: 29
+Sleep: 0.0
+SleepGoal: 8.0
+Exercise: 0
+ExerciseGoal: 60
+Water: 0.0
+WaterGoal: 2.0
