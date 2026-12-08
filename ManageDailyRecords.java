@@ -96,7 +96,7 @@ public class ManageDailyRecords {
         while (choice < 0 || choice > 1440) {
 
             System.out.print("Invalid input! Enter a value from 0 to 1440: ");
-            choice = WellnessTracker.userInput.nextInt();
+            choice = WellnessTracker.readInt();
         }
 
         WellnessTracker.exercise = choice;

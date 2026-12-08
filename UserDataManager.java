@@ -3,11 +3,16 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class UserDataManager
 
 {
+
+    // The day the daily records (sleep, exercise, water) belong to
+    static LocalDate lastRecordDate = null;
 
     // AMO NI ANG WAY TA TO SAVE OUR USER DATA
     static void Write() {
@@ -24,7 +29,11 @@ public class UserDataManager
                 sav.createNewFile();
             }
 
-            // Gina sulate a user data sa file
+            // First save ever, the records belong to today
+            if (lastRecordDate == null) {
+                lastRecordDate = LocalDate.now();
+            }
+
             try (FileWriter save = new FileWriter("Data/" + WellnessTracker.studentID.toUpperCase().trim() + ".txt")) {
 
                 save.write("Name: " + WellnessTracker.name.toUpperCase().trim());
@@ -35,6 +44,7 @@ public class UserDataManager
                 save.write("\nExerciseGoal: " + WellnessTracker.exerciseGoal);
                 save.write("\nWater: " + WellnessTracker.water);
                 save.write("\nWaterGoal: " + WellnessTracker.waterGoal);
+                save.write("\nDate: " + lastRecordDate);
             }
 
             System.out.println("\nData saved successfully!");
@@ -46,7 +56,6 @@ public class UserDataManager
         }
     }
 
-    // AMO NI ATON NGA WAY PARA MA LOAD ANG SAVE TA
     public static void Read() {
         // gina check if naga exist ang file sang user, if wala ga exist indi na mag
         // load sang data
@@ -110,12 +119,16 @@ public class UserDataManager
                     case "WaterGoal":
                         WellnessTracker.waterGoal = Double.parseDouble(value);
                         break;
+
+                    case "Date":
+                        lastRecordDate = LocalDate.parse(value);
+                        break;
                 }
             }
 
             System.out.println("Data loaded successfully!");
 
-        } catch (IOException | NumberFormatException e) {
+        } catch (IOException | NumberFormatException | DateTimeParseException e) {
 
             System.out.println("Error loading data: " + e.getMessage());
 
@@ -124,6 +137,32 @@ public class UserDataManager
 
     static void Update() {
         Write();
+    }
+
+    // Resets the daily records and achievements when a new day starts.
+    static void checkDailyReset() {
+
+        if (WellnessTracker.name == null || WellnessTracker.studentID == null) {
+            return;
+        }
+
+        LocalDate today = LocalDate.now();
+
+        // Old save file without a date
+        if (lastRecordDate == null) {
+            lastRecordDate = today;
+            Write();
+            return;
+        }
+
+        if (!today.equals(lastRecordDate)) {
+            WellnessTracker.sleep = 0.0;
+            WellnessTracker.exercise = 0;
+            WellnessTracker.water = 0.0;
+
+            lastRecordDate = today;
+            Write();
+        }
     }
 
 }

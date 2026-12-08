@@ -1,7 +1,6 @@
-
 // -----------------------------------------------------------------
 // Current Version: 1.3.0 (https://github.com/pxwl-lxl/WellnessTracker.git)
-// Last commit: 12/8/26 9:13 AM
+// Last commit: 12/8/26 10:38 AM
 // -----------------------------------------------------------------
 import java.util.Scanner;
 import java.time.LocalDate;
@@ -27,23 +26,15 @@ public class WellnessTracker {
     static int exerciseGoal = 60;
     static double waterGoal = 2;
 
-   // COLORS
+   // Border line colors
 	static final String RESET = "\033[0m";
 	static final String CYAN = "\033[96m";
-	static final String GREEN = "\033[92m";
-	static final String YELLOW = "\033[93m";
-	static final String BLUE = "\033[94m";
-	static final String PURPLE = "\033[95m";
-	static final String WHITE = "\033[97m";
-	static final String GRAY = "\033[90m";
-	static final String BOLD = "\033[1m";
+    static final String WHITE = "\033[97m";
 
-    // upperLine and lowerLine
+    // Border line design
     static String border;
-
     public static void main(String[] args) {
 
-        displayWelcomeHeader();
         enterStudentInformation();
 
         do {
@@ -88,12 +79,13 @@ public class WellnessTracker {
     }
 
     public static void clearScreen() {
+            UserDataManager.checkDailyReset(); // if new day ma reset ang wellness data to its initial data
             for (int i = 0; i < 30; i++) {
                 System.out.println();
             }
         }
 
-    // Reusable border line
+    // Reusable border lines
     static void longLine() { // Long white line
         border = "═".repeat(117);
         System.out.println(WHITE + border + RESET);
@@ -112,6 +104,11 @@ public class WellnessTracker {
     static void longMiddleLine() { // Long middle line
         border = "╠" + "═".repeat(115) + "╣";
         System.out.println(CYAN + border);
+    }
+
+    static void longTwoLines() { // Long two lines
+        border = "╠" + "═".repeat(55) + "╣" + "   ";
+        System.out.println(CYAN + border + border);
     }
 
     static void upperLine() { // Short upper line 
@@ -170,13 +167,15 @@ public class WellnessTracker {
         System.out.println("║                                                       ║   ║                                                       ║");
         System.out.println("║                    Wellness Tracker                   ║   ║   THE LEGENDARY PROGRAMMERS THAT MADE IT POSSIBLE!    ║");
         System.out.println("║                                                       ║   ║                                                       ║");
-        lowerLine();
     }
 
     static void enterStudentInformation() {
+        String error = "";
+
         while (true) {
-            longLine();
-            upperLine();
+            clearScreen();
+            displayWelcomeHeader();
+            longTwoLines();
             System.out.print(CYAN + "║███████████████████████████████████████████████████████║   ║███████████████████████████████████████████████████████║\n");
             System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█                                                     █║\n");
             System.out.print(CYAN + "║█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█║   ║█  - Lourence Jun P. Animas                           █║\n");
@@ -197,15 +196,18 @@ public class WellnessTracker {
             System.out.print(CYAN + "║███████████████████████████████████████████████████████║   ║███████████████████████████████████████████████████████║\n");
             lowerLine();
             longLine();
+            if (!error.isEmpty()) {
+                System.out.println(error);
+            }
             System.out.print("Enter Your Username: ");
             name = userInput.nextLine().trim().toUpperCase();
 
-            if (!name.isEmpty() && name.length() <= 30) {
+            if (!name.isEmpty() && name.length() <= 50) {
 
                 boolean valid = true;
 
                 for (int i = 0; i < name.length(); i++) {
-                    if (!Character.isLetter(name.charAt(i)) && name.charAt(i) != ' ') {
+                    if (!Character.isLetter(name.charAt(i)) && name.charAt(i) != ' ' && name.charAt(i) != '.') {
                         valid = false;
                         break;
                     }
@@ -214,7 +216,7 @@ public class WellnessTracker {
                     break;
                 }
             }
-            System.out.println("Invalid name! Use only letters, with a maximum of 30 characters.\n");
+            error = "Invalid name! Use only letters, with a maximum of 50 characters.";
         }
 
         while (true) {
@@ -256,7 +258,7 @@ public class WellnessTracker {
         System.out.println("║                                            STUDENT WELLNESS TRACKER                                               ║");
         System.out.println("║                                           Your Health, Your Progress                                              ║");
         longMiddleLine();
-        System.out.printf("║ Student: %-22.20s                                                                Date: %-12s ║%n", name, formattedDate);
+        System.out.printf("║ Student: %-50.50s                                    Date: %-12s ║%n", name, formattedDate);
         System.out.printf("║ Student ID: %-38.9s                                                                ║%n", studentID);
         longMiddleLine();
         System.out.println("║                                                 TODAY'S STATS                                                     ║");

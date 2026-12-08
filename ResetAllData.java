@@ -40,12 +40,12 @@ public class ResetAllData {
                 userFile.delete();
             }
 
-            // Reset daily records
+            // Reset initial daily wellness records
             WellnessTracker.sleep = 0.0;
             WellnessTracker.exercise = 0;
             WellnessTracker.water = 0.0;
 
-            // Reset goals to default values
+            // Reset initial wellness goals
             WellnessTracker.sleepGoal = 8.0;
             WellnessTracker.exerciseGoal = 60;
             WellnessTracker.waterGoal = 2.0;
@@ -53,11 +53,10 @@ public class ResetAllData {
             // Reset profile
             WellnessTracker.name = null;
             WellnessTracker.studentID = null;
+            UserDataManager.lastRecordDate = null;
 
             System.out.println("\nAll data has been reset!");
 
-            WellnessTracker.clearScreen();
-            WellnessTracker.displayWelcomeHeader();
             WellnessTracker.enterStudentInformation();
 
             System.out.println("\nNew profile created successfully!");
