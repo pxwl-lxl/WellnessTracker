@@ -11,6 +11,7 @@ public class WellnessTracker {
 
     static Scanner userInput = new Scanner(System.in);
 
+    // Information
     static String name;
     static String studentID;
 
@@ -33,6 +34,10 @@ public class WellnessTracker {
     static final int MAX_NAME_LENGTH = 50;
     static final int MAX_ID_LENGTH = 9;
     static final String NAME_ERROR = "Invalid name! Use only letters, spaces, and periods, with a maximum of " + MAX_NAME_LENGTH + " characters.";
+    static final int MIN_PASSWORD_LENGTH = 4;
+    static final int MAX_PASSWORD_LENGTH = 20;
+    static final int MAX_PASSWORD_ATTEMPTS = 3;
+    static final String PASSWORD_ERROR = "Invalid password! Use " + MIN_PASSWORD_LENGTH + " to " + MAX_PASSWORD_LENGTH + " characters with no spaces.";
     static final String ID_ERROR = "Invalid Student ID! Use only letters and numbers, with a maximum of " + MAX_ID_LENGTH + " characters.";
 
     public static void main(String[] args) {
@@ -153,7 +158,55 @@ public class WellnessTracker {
         return true;
     }
 
-    // Reusable enter your choice (max = the highest option number on that menu)
+    // Reusable password check: length limit, no spaces
+    static boolean isValidPassword(String text) {
+        if (text.length() < MIN_PASSWORD_LENGTH || text.length() > MAX_PASSWORD_LENGTH) {
+            return false;
+        }
+        return !text.contains(" ");
+    }
+
+    // Ask for a new password twice, repeat until valid and both match
+    static String askNewPassword() {
+        while (true) {
+            System.out.print("\nCreate a password (" + MIN_PASSWORD_LENGTH + "-" + MAX_PASSWORD_LENGTH + " characters, no spaces): ");
+            String password = userInput.nextLine();
+
+            if (!isValidPassword(password)) {
+                System.out.println(PASSWORD_ERROR);
+                continue;
+            }
+
+            System.out.print("Confirm password: ");
+            String confirm = userInput.nextLine();
+
+            if (password.equals(confirm)) {
+                return password;
+            }
+
+            System.out.println("Passwords do not match! Try again.");
+        }
+    }
+
+    // Ask for the password up to MAX_PASSWORD_ATTEMPTS times
+    static boolean checkPassword(String savedPassword) {
+        for (int attempt = 1; attempt <= MAX_PASSWORD_ATTEMPTS; attempt++) {
+            System.out.print("\nEnter your current password: ");
+            String password = userInput.nextLine();
+
+            if (password.equals(savedPassword)) {
+                return true;
+            }
+
+            int left = MAX_PASSWORD_ATTEMPTS - attempt;
+            if (left > 0) {
+                System.out.println("Wrong password! " + left + " attempt(s) left.");
+            }
+        }
+        return false;
+    }
+
+    // Reusable enter your choice
     static int enterChoice(int max) {
         while (true) {
             System.out.print("Enter your choice: ");
@@ -229,32 +282,65 @@ public class WellnessTracker {
                 System.out.println(error);
             }
             System.out.print("Enter Your Username: ");
-            name = userInput.nextLine().trim().toUpperCase();
+            String enteredName = userInput.nextLine().trim().toUpperCase();
 
-            if (isValidName(name)) {
-                break;
-            }
-            error = NAME_ERROR;
-        }
-
-        while (true) {
-            System.out.println("");
-            System.out.print("Enter Your Student ID: ");
-            studentID = userInput.nextLine().trim().toUpperCase();
-
-            if (isValidStudentID(studentID)) {
-                break;
+            if (!isValidName(enteredName)) {
+                error = NAME_ERROR;
+                continue;
             }
 
-            System.out.println(ID_ERROR + "\n");
-        }
+            String enteredID;
+            while (true) {
+                System.out.println("");
+                System.out.print("Enter Your Student ID: ");
+                enteredID = userInput.nextLine().trim().toUpperCase();
 
-        // Check if the user file exists, if not mahimo bag-o nga file para sa user
-        File userFile = new File("Data/" + studentID + ".txt");
-        if (userFile.exists()) {
-            UserDataManager.load();
-        } else {
-            UserDataManager.save();
+                if (isValidStudentID(enteredID)) {
+                    break;
+                }
+
+                System.out.println(ID_ERROR + "\n");
+            }
+
+            // Limiter: an existing Student ID can only be used with the name it was registered with
+            String savedName = UserDataManager.readSavedName(enteredID);
+            if (savedName != null && !savedName.equalsIgnoreCase(enteredName)) {
+                error = "That Student ID is already registered under a different name. Please try again.";
+                continue;
+            }
+
+            // Password: new account (or old account without one) creates it, existing account must enter it
+            String newPassword = null;
+            if (new File("Data/" + enteredID + ".txt").exists()) {
+                String savedPassword = UserDataManager.readSavedPassword(enteredID);
+
+                if (savedPassword == null) {
+                    System.out.println("\nThis account has no password yet. Please create one.");
+                    newPassword = askNewPassword();
+                } else if (!checkPassword(savedPassword)) {
+                    error = "Too many wrong passwords. Please try again.";
+                    continue;
+                }
+            } else {
+                newPassword = askNewPassword();
+            }
+
+            name = enteredName;
+            studentID = enteredID;
+
+            // Check if the user file exists, if not mahimo bag-o nga file para sa user
+            File userFile = new File("Data/" + studentID + ".txt");
+            if (userFile.exists()) {
+                UserDataManager.load();
+                if (newPassword != null) {
+                    UserDataManager.password = newPassword;
+                    UserDataManager.save();
+                }
+            } else {
+                UserDataManager.password = newPassword;
+                UserDataManager.save();
+            }
+            break;
         }
     }
 

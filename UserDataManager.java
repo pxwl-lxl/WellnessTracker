@@ -11,8 +11,9 @@ public class UserDataManager {
     // The day the daily records (sleep, exercise, water) belong to
     static LocalDate lastRecordDate = null;
 
-    // AMO NI ANG WAY TA TO SAVE OUR USER DATA
-    // (FileWriter creates the file by itself if wala pa ga exist)
+    // The user's password
+    static String password = null;
+
     static void save() {
         String path = "Data/" + WellnessTracker.studentID + ".txt";
 
@@ -32,6 +33,9 @@ public class UserDataManager {
 
                 writer.write("Name: " + WellnessTracker.name);
                 writer.write("\nID: " + WellnessTracker.studentID);
+                if (password != null) {
+                    writer.write("\nPassword: " + password);
+                }
                 writer.write("\nSleep: " + WellnessTracker.sleep);
                 writer.write("\nSleepGoal: " + WellnessTracker.sleepGoal);
                 writer.write("\nExercise: " + WellnessTracker.exercise);
@@ -47,6 +51,38 @@ public class UserDataManager {
             System.out.println("Error saving data: " + e.getMessage());
             System.out.println("Attempted path: " + new File(path).getAbsolutePath());
         }
+    }
+
+    // Returns the name saved under a Student ID, or null if there is no save file
+    static String readSavedName(String id) {
+        return readSavedField(id, "Name:");
+    }
+
+    // Returns the password saved under a Student ID, or null if none
+    static String readSavedPassword(String id) {
+        return readSavedField(id, "Password:");
+    }
+
+    // Reads one "Key: value" line from the save file of a Student ID
+    static String readSavedField(String id, String prefix) {
+        File saveFile = new File("Data/" + id + ".txt");
+
+        if (!saveFile.exists()) {
+            return null;
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(saveFile))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.startsWith(prefix)) {
+                    return line.substring(prefix.length()).trim();
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading saved data: " + e.getMessage());
+        }
+
+        return null;
     }
 
     // AMO NI ATON NGA WAY PARA MA LOAD ANG SAVE TA
@@ -81,6 +117,10 @@ public class UserDataManager {
 
                     case "Name":
                         WellnessTracker.name = value;
+                        break;
+
+                    case "Password":
+                        password = value;
                         break;
 
                     case "Sleep":
@@ -122,7 +162,7 @@ public class UserDataManager {
         }
     }
 
-    // Resets the daily records and achievements when a new day starts.
+    // Resets the daily records and achievements when a new day starts
     static void checkDailyReset() {
 
         if (WellnessTracker.name == null || WellnessTracker.studentID == null) {

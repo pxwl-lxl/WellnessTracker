@@ -21,12 +21,13 @@ public class StudentProfile {
             WellnessTracker.longMiddleLine();
             System.out.println("║ [1] Change Name                                                                                                   ║");
             System.out.println("║ [2] Change Student ID                                                                                             ║");
+            System.out.println("║ [3] Change Password                                                                                               ║");
             System.out.println("║ [0] Back to Main Menu                                                                                             ║");
             WellnessTracker.longLowerLine();
             WellnessTracker.longLine();
 
 
-            choice = WellnessTracker.enterChoice(2);
+            choice = WellnessTracker.enterChoice(3);
 
             switch (choice) {
                 case 1:
@@ -34,6 +35,9 @@ public class StudentProfile {
                     break;
                 case 2:
                     changeStudentID();
+                    break;
+                case 3:
+                    changePassword();
                     break;
                 case 0:
                     break;
@@ -68,20 +72,17 @@ public class StudentProfile {
                 continue;
             }
 
-            // Same ID as before, nothing to change
             if (newStudentID.equals(WellnessTracker.studentID)) {
                 System.out.println("\nThat is already your Student ID.");
                 break;
             }
 
-            // Don't overwrite another student's save file
             File newFile = new File("Data/" + newStudentID + ".txt");
             if (newFile.exists()) {
                 System.out.println("That Student ID is already used. Choose a different one.\n");
                 continue;
             }
 
-            // Remember the old file, switch ID, save under the new ID, then delete the old file
             File oldFile = new File("Data/" + WellnessTracker.studentID + ".txt");
 
             WellnessTracker.studentID = newStudentID;
@@ -94,5 +95,25 @@ public class StudentProfile {
             System.out.println("\nStudent ID updated successfully!");
             break;
         }
+    }
+
+    static void changePassword() {
+        // Must enter the current password first
+        if (UserDataManager.password != null && !WellnessTracker.checkPassword(UserDataManager.password)) {
+            System.out.println("\nToo many wrong passwords. Password was not changed.");
+            return;
+        }
+
+        String newPassword = WellnessTracker.askNewPassword();
+
+        if (newPassword.equals(UserDataManager.password)) {
+            System.out.println("\nThat is already your password.");
+            return;
+        }
+
+        UserDataManager.password = newPassword;
+        UserDataManager.save();
+
+        System.out.println("\nPassword updated successfully!");
     }
 }
