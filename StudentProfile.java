@@ -14,7 +14,7 @@ public class StudentProfile {
             WellnessTracker.longMiddleLine();
             System.out.println("║                                                                                                                   ║");
             System.out.println("║                                                                                                                   ║");
-            System.out.printf("║ Name: %-44.20s                                                                ║%n", WellnessTracker.name);
+            System.out.printf("║ Name: %-50.50s                                                          ║%n", WellnessTracker.name);
             System.out.printf("║ Student ID: %-38.9s                                                                ║%n", WellnessTracker.studentID);
             System.out.println("║                                                                                                                   ║");
             System.out.println("║                                                                                                                   ║");
