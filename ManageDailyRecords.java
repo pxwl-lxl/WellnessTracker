@@ -37,9 +37,9 @@ public class ManageDailyRecords {
             WellnessTracker.longMiddleLine();
             System.out.println("║                                                      MENU                                                         ║");
             WellnessTracker.longMiddleLine();
-            System.out.println("║ [1] Update Sleep Duration                                                                                         ║");
-            System.out.println("║ [2] Update Exercise Time                                                                                          ║");
-            System.out.println("║ [3] Update Water Intake                                                                                           ║");
+            System.out.println("║ [1] Add / Update Sleep Duration                                                                                   ║");
+            System.out.println("║ [2] Add / Update Exercise Time                                                                                    ║");
+            System.out.println("║ [3] Add / Update Water Intake                                                                                     ║");
             System.out.println("║ [0] Back to Main Menu                                                                                             ║");
             WellnessTracker.longLowerLine();
             WellnessTracker.longLine();
@@ -81,7 +81,7 @@ public class ManageDailyRecords {
         WellnessTracker.sleep = choice;
         UserDataManager.save();
 
-        System.out.println("\nSleep record updated!");
+        System.out.println("\nSleep record saved!");
     }
 
     static void updateExercise() {
@@ -98,7 +98,7 @@ public class ManageDailyRecords {
         WellnessTracker.exercise = choice;
         UserDataManager.save();
 
-        System.out.println("\nExercise record updated!");
+        System.out.println("\nExercise record saved!");
     }
 
     static void updateWater() {
@@ -116,7 +116,7 @@ public class ManageDailyRecords {
         WellnessTracker.water = choice;
         UserDataManager.save();
 
-        System.out.println("\nWater record updated");
+        System.out.println("\nWater record saved");
     }
 
 }
