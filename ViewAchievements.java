@@ -20,7 +20,7 @@ public class ViewAchievements {
         System.out.println("║                                                                                                                   ║");
         System.out.println("║                                                                                                                   ║");
         WellnessTracker.longMiddleLine();
-        System.out.println("║                                                       MENU                                                        ║");
+        System.out.println("║                                                     MENU                                                          ║");
         WellnessTracker.longMiddleLine();
         System.out.println("║ [0] Back to Main Menu                                                                                             ║");
         WellnessTracker.longLowerLine();

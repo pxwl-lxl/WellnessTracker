@@ -35,7 +35,7 @@ public class ManageDailyRecords {
             System.out.println("║                                                                                                                   ║");
             System.out.println("║                                                                                                                   ║");
             WellnessTracker.longMiddleLine();
-            System.out.println("║                                                       MENU                                                        ║");
+            System.out.println("║                                                      MENU                                                         ║");
             WellnessTracker.longMiddleLine();
             System.out.println("║ [1] Update Sleep Duration                                                                                         ║");
             System.out.println("║ [2] Update Exercise Time                                                                                          ║");

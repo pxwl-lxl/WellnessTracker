@@ -10,7 +10,7 @@ public class StudentProfile {
             WellnessTracker.clearScreen();
             WellnessTracker.longLine();
             WellnessTracker.longUpperLine();
-            System.out.println("║                                                  STUDENT PROFILE                                                  ║");
+            System.out.println("║                                                STUDENT PROFILE                                                    ║");
             WellnessTracker.longMiddleLine();
             System.out.println("║                                                                                                                   ║");
             System.out.println("║                                                                                                                   ║");
@@ -18,6 +18,8 @@ public class StudentProfile {
             System.out.printf("║ Student ID: %-38.9s                                                                ║%n", WellnessTracker.studentID);
             System.out.println("║                                                                                                                   ║");
             System.out.println("║                                                                                                                   ║");
+            WellnessTracker.longMiddleLine();
+            System.out.println("║                                                     MENU                                                          ║");
             WellnessTracker.longMiddleLine();
             System.out.println("║ [1] Change Name                                                                                                   ║");
             System.out.println("║ [2] Change Student ID                                                                                             ║");

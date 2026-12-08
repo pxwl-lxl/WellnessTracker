@@ -8,7 +8,7 @@ public class WellnessGuide {
             WellnessTracker.clearScreen();
             WellnessTracker.longLine();
             WellnessTracker.longUpperLine();
-            System.out.println("║                                                   WELLNESS GUIDE                                                  ║");
+            System.out.println("║                                                  WELLNESS GUIDE                                                   ║");
             WellnessTracker.longMiddleLine();
             System.out.println("║                                   Learn about your score and healthy daily habits.                                ║");
             WellnessTracker.longMiddleLine();

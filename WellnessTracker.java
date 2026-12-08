@@ -243,7 +243,7 @@ public class WellnessTracker {
         longLine();
         upperLine();
         System.out.println("║                                                       ║   ║                                                       ║");
-        System.out.println("║                    Wellness Tracker                   ║   ║   THE LEGENDARY PROGRAMMERS THAT MADE IT POSSIBLE!    ║");
+        System.out.println("║               Student Wellness Tracker                ║   ║   THE LEGENDARY PROGRAMMERS THAT MADE IT POSSIBLE!    ║");
         System.out.println("║                                                       ║   ║                                                       ║");
     }
 
@@ -371,7 +371,7 @@ public class WellnessTracker {
         System.out.println("║                                                                                                                   ║");
         System.out.println("║                                                                                                                   ║");
         longMiddleLine();
-        System.out.println("║                                                       MENU                                                        ║");
+        System.out.println("║                                                      MENU                                                         ║");
         longMiddleLine();
         System.out.println("║ [1] Manage Daily Records                                                                                          ║");
         System.out.println("║ [2] Manage Goals                                                                                                  ║");

@@ -35,7 +35,7 @@ public class ManageGoals {
             System.out.println("║                                                                                                                   ║");
             System.out.println("║                                                                                                                   ║");
             WellnessTracker.longMiddleLine();
-            System.out.println("║                                                       MENU                                                        ║");
+            System.out.println("║                                                      MENU                                                         ║");
             WellnessTracker.longMiddleLine();
             System.out.println("║ [1] Update Sleep Goal                                                                                             ║");
             System.out.println("║ [2] Update Exercise Goal                                                                                          ║");
