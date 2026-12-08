@@ -26,7 +26,7 @@ public class ViewAchievements {
         WellnessTracker.longLowerLine();
         WellnessTracker.longLine();
 
-        WellnessTracker.enterChoice();
+        WellnessTracker.enterChoice(0);
     }
 
     static String achievementSleep() {
@@ -41,9 +41,9 @@ public class ViewAchievements {
     static String achievementExercise() {
 
         if (WellnessTracker.exercise >= WellnessTracker.exerciseGoal) {
-            return "Daily Warrior       [Completed]     Finish your execise goal to unlock.";
+            return "Daily Warrior       [Completed]     Finish your exercise goal to unlock.";
         } else {
-            return "Daily Warrior       [Not Completed] Finish your execise goal to unlock.";
+            return "Daily Warrior       [Not Completed] Finish your exercise goal to unlock.";
         }
     }
 

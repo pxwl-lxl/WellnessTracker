@@ -27,9 +27,7 @@ public class ResetAllData {
         WellnessTracker.longLowerLine();
         WellnessTracker.longLine();
 
-        int choice = WellnessTracker.enterChoice();
-
-        WellnessTracker.userInput.nextLine();
+        int choice = WellnessTracker.enterChoice(1);
 
         if (choice == 1) {
 

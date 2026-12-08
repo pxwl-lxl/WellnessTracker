@@ -1,4 +1,3 @@
-
 public class ManageDailyRecords {
 
     static void manageDailyRecords() {
@@ -45,7 +44,7 @@ public class ManageDailyRecords {
             WellnessTracker.longLowerLine();
             WellnessTracker.longLine();
 
-            choice = WellnessTracker.enterChoice();
+            choice = WellnessTracker.enterChoice(3);
 
             switch (choice) {
 
@@ -63,9 +62,6 @@ public class ManageDailyRecords {
 
                 case 0:
                     break;
-
-                default:
-                    System.out.println("\nInvalid choice!");
             }
 
         } while (choice != 0);
@@ -83,7 +79,7 @@ public class ManageDailyRecords {
         }
 
         WellnessTracker.sleep = choice;
-        UserDataManager.Update();
+        UserDataManager.save();
 
         System.out.println("\nSleep record updated!");
     }
@@ -100,7 +96,7 @@ public class ManageDailyRecords {
         }
 
         WellnessTracker.exercise = choice;
-        UserDataManager.Update();
+        UserDataManager.save();
 
         System.out.println("\nExercise record updated!");
     }
@@ -118,7 +114,7 @@ public class ManageDailyRecords {
         }
 
         WellnessTracker.water = choice;
-        UserDataManager.Update();
+        UserDataManager.save();
 
         System.out.println("\nWater record updated");
     }

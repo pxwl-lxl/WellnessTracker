@@ -14,8 +14,6 @@ public class WellnessTracker {
     static String name;
     static String studentID;
 
-    static int choice;
-
     // Initial daily wellness records
     static double sleep = 0.0;
     static int exercise = 0;
@@ -31,9 +29,15 @@ public class WellnessTracker {
 	static final String CYAN = "\033[96m";
     static final String WHITE = "\033[97m";
 
-    // Border line design
-    static String border;
+    // Input limits and error messages
+    static final int MAX_NAME_LENGTH = 50;
+    static final int MAX_ID_LENGTH = 9;
+    static final String NAME_ERROR = "Invalid name! Use only letters, spaces, and periods, with a maximum of " + MAX_NAME_LENGTH + " characters.";
+    static final String ID_ERROR = "Invalid Student ID! Use only letters and numbers, with a maximum of " + MAX_ID_LENGTH + " characters.";
+
     public static void main(String[] args) {
+
+        int choice;
 
         enterStudentInformation();
 
@@ -41,7 +45,7 @@ public class WellnessTracker {
             clearScreen();
             
             mainMenu();
-            choice = enterChoice();
+            choice = enterChoice(6);
 
             switch (choice) {
 
@@ -66,10 +70,6 @@ public class WellnessTracker {
                 case 0:
                     System.out.println("\nThank you for using our Wellness Tracker!");
                     break;
-
-                default:
-                    System.out.println("\nInvalid choice!");
-                    break;
             }
 
         } while (choice != 0);
@@ -87,52 +87,79 @@ public class WellnessTracker {
 
     // Reusable border lines
     static void longLine() { // Long white line
-        border = "═".repeat(117);
+        String border = "═".repeat(117);
         System.out.println(WHITE + border + RESET);
     }
 
     static void longUpperLine() { // Long upper line
-        border = "╔" + "═".repeat(115) + "╗";
+        String border = "╔" + "═".repeat(115) + "╗";
         System.out.println(CYAN + border);
     }
 
     static void longLowerLine() { // Long lower line
-        border = "╚" + "═".repeat(115) + "╝";
+        String border = "╚" + "═".repeat(115) + "╝";
         System.out.println(CYAN + border);
     }
 
     static void longMiddleLine() { // Long middle line
-        border = "╠" + "═".repeat(115) + "╣";
+        String border = "╠" + "═".repeat(115) + "╣";
         System.out.println(CYAN + border);
     }
 
     static void longTwoLines() { // Long two lines
-        border = "╠" + "═".repeat(55) + "╣" + "   ";
+        String border = "╠" + "═".repeat(55) + "╣" + "   ";
         System.out.println(CYAN + border + border);
     }
 
     static void upperLine() { // Short upper line 
-        border = "╔" + "═".repeat(55) + "╗";
+        String border = "╔" + "═".repeat(55) + "╗";
         System.out.println(CYAN + border + "   " + border);
     }
 
     static void middleLine() { // Short middle line
-        border = "╠" + "═".repeat(55) + "╣";
+        String border = "╠" + "═".repeat(55) + "╣";
         System.out.println(CYAN + border + "   " + border);
     }
 
     static void lowerLine() { // Short lower line
-        border = "╚" + "═".repeat(55) + "╝";
+        String border = "╚" + "═".repeat(55) + "╝";
         System.out.println(CYAN + border + "   " + border);
     }
 
-    // Reusable enter your choice
-    static int enterChoice() {
+    // Reusable name check: letters, spaces, and periods only
+    static boolean isValidName(String text) {
+        if (text.isEmpty() || text.length() > MAX_NAME_LENGTH) {
+            return false;
+        }
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (!Character.isLetter(c) && c != ' ' && c != '.') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Reusable Student ID check: letters and numbers only
+    static boolean isValidStudentID(String text) {
+        if (text.isEmpty() || text.length() > MAX_ID_LENGTH) {
+            return false;
+        }
+        for (int i = 0; i < text.length(); i++) {
+            if (!Character.isLetterOrDigit(text.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Reusable enter your choice (max = the highest option number on that menu)
+    static int enterChoice(int max) {
         while (true) {
             System.out.print("Enter your choice: ");
             int choice = readInt();
 
-            if (choice >= 0 && choice <= 7) {
+            if (choice >= 0 && choice <= max) {
                 return choice;
             }
 
@@ -146,18 +173,20 @@ public class WellnessTracker {
             System.out.print("Invalid input! Enter a valid number: ");
             userInput.nextLine();
         }
-        int choice = userInput.nextInt();
-        return choice;
+        int number = userInput.nextInt();
+        userInput.nextLine(); // clear the leftover Enter so the next nextLine() doesn't read an empty line
+        return number;
     }
 
     // Reading a double, para ma detect ang errors
     static double readDouble() {
         while (!userInput.hasNextDouble()) {
-            System.out.print("Invalid choice! Please select a number from the menu.\n");
+            System.out.print("Invalid input! Enter a valid number: ");
             userInput.nextLine();
         }
-        double choice = userInput.nextDouble();
-        return choice;
+        double number = userInput.nextDouble();
+        userInput.nextLine();
+        return number;
     }
 
     // Main menu
@@ -202,21 +231,10 @@ public class WellnessTracker {
             System.out.print("Enter Your Username: ");
             name = userInput.nextLine().trim().toUpperCase();
 
-            if (!name.isEmpty() && name.length() <= 50) {
-
-                boolean valid = true;
-
-                for (int i = 0; i < name.length(); i++) {
-                    if (!Character.isLetter(name.charAt(i)) && name.charAt(i) != ' ' && name.charAt(i) != '.') {
-                        valid = false;
-                        break;
-                    }
-                }
-                if (valid) {
-                    break;
-                }
+            if (isValidName(name)) {
+                break;
             }
-            error = "Invalid name! Use only letters, with a maximum of 50 characters.";
+            error = NAME_ERROR;
         }
 
         while (true) {
@@ -224,27 +242,19 @@ public class WellnessTracker {
             System.out.print("Enter Your Student ID: ");
             studentID = userInput.nextLine().trim().toUpperCase();
 
-            boolean valid = !studentID.isEmpty() && studentID.length() <= 9;
-
-            for (int i = 0; i < studentID.length(); i++) {
-                if (!Character.isLetterOrDigit(studentID.charAt(i))) {
-                    valid = false;
-                    break;
-                }
-            }
-            if (valid) {
+            if (isValidStudentID(studentID)) {
                 break;
             }
 
-            System.out.println("Invalid Student ID! Use only letters and numbers, with a maximum of 9 characters.\n");
+            System.out.println(ID_ERROR + "\n");
         }
 
         // Check if the user file exists, if not mahimo bag-o nga file para sa user
-        File userFile = new File("Data/" + studentID.toUpperCase().trim() + ".txt");
+        File userFile = new File("Data/" + studentID + ".txt");
         if (userFile.exists()) {
-            UserDataManager.Read();
+            UserDataManager.load();
         } else {
-            UserDataManager.Write();
+            UserDataManager.save();
         }
     }
 

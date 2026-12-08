@@ -44,7 +44,7 @@ public class ManageGoals {
             WellnessTracker.longLowerLine();
             WellnessTracker.longLine();
 
-            choice = WellnessTracker.enterChoice();
+            choice = WellnessTracker.enterChoice(3);
 
             switch (choice) {
 
@@ -57,14 +57,14 @@ public class ManageGoals {
                 case 3:
                     updateWaterGoal();
                     break;
-                default:
-                    System.out.println("\nInvalid choice!");
+                case 0:
+                    break;
             }
 
         } while (choice != 0);
     }
 
-    static double updateSleepGoal() {
+    static void updateSleepGoal() {
         System.out.print("Enter sleep goal (0.0-24 hours): ");
         double choice = WellnessTracker.readDouble();
         while (choice < 0 || choice > 24) {
@@ -73,13 +73,12 @@ public class ManageGoals {
         }
 
         WellnessTracker.sleepGoal = choice;
-        UserDataManager.Update();
+        UserDataManager.save();
 
         System.out.println("\nSleep goal updated!");
-        return WellnessTracker.sleepGoal;
     }
 
-    static int updateExerciseGoal() {
+    static void updateExerciseGoal() {
         System.out.print("Enter exercise goal (0-1440 minutes): ");
         int choice = WellnessTracker.readInt();
 
@@ -90,13 +89,12 @@ public class ManageGoals {
         }
 
         WellnessTracker.exerciseGoal = choice;
-        UserDataManager.Update();
+        UserDataManager.save();
 
         System.out.println("\nExercise goal updated!");
-        return WellnessTracker.exerciseGoal;
     }
 
-    static double updateWaterGoal() {
+    static void updateWaterGoal() {
         System.out.print("Enter water goal in litters (0.0-20): ");
         double choice = WellnessTracker.readDouble();
 
@@ -107,10 +105,9 @@ public class ManageGoals {
         }
 
         WellnessTracker.waterGoal = choice;
-        UserDataManager.Update();
+        UserDataManager.save();
 
         System.out.println("\nWater goal updated!");
-        return WellnessTracker.waterGoal;
     }
 
 }
