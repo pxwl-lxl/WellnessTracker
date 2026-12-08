@@ -1,7 +1,3 @@
-// -----------------------------------------------------------------
-// Current Version: 1.3.0 (https://github.com/pxwl-lxl/WellnessTracker.git)
-// Last commit: 12/8/26 10:38 AM
-// -----------------------------------------------------------------
 import java.util.Scanner;
 import java.time.LocalDate;
 import java.io.File;
