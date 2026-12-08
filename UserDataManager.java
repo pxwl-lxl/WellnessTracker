@@ -9,18 +9,15 @@ public class UserDataManager
 
 {
 
-    //AMO NI ANG WAY TA TO SAVE OUR USER DATA
-    static void Write()
-    {
-        try
-        {
+    // AMO NI ANG WAY TA TO SAVE OUR USER DATA
+    static void Write() {
+        try {
             File folder = new File("Data");
 
-            if (!folder.exists())
-            {
+            if (!folder.exists()) {
                 folder.mkdir();
             }
-            
+
             // Create a new file for the user if wala pa ga exist
             File sav = new File("Data/" + WellnessTracker.studentID.toUpperCase().trim() + ".txt");
             {
@@ -28,37 +25,34 @@ public class UserDataManager
             }
 
             // Gina sulate a user data sa file
-            try (FileWriter save = new FileWriter("Data/" + WellnessTracker.studentID.toUpperCase().trim() + ".txt"))
-            {
-                
+            try (FileWriter save = new FileWriter("Data/" + WellnessTracker.studentID.toUpperCase().trim() + ".txt")) {
+
                 save.write("Name: " + WellnessTracker.name.toUpperCase().trim());
                 save.write("\nID: " + WellnessTracker.studentID.toUpperCase().trim());
                 save.write("\nSleep: " + WellnessTracker.sleep);
                 save.write("\nSleepGoal: " + WellnessTracker.sleepGoal);
                 save.write("\nExercise: " + WellnessTracker.exercise);
-                save.write("\nExerciseGoal: "  + WellnessTracker.exerciseGoal);
+                save.write("\nExerciseGoal: " + WellnessTracker.exerciseGoal);
                 save.write("\nWater: " + WellnessTracker.water);
                 save.write("\nWaterGoal: " + WellnessTracker.waterGoal);
             }
 
             System.out.println("\nData saved successfully!");
-                
-        }
-        catch (IOException e)
-        {
+
+        } catch (IOException e) {
             System.out.println("Error saving data: " + e.getMessage());
-            System.out.println("Attempted path: " + new File("Data", WellnessTracker.studentID.toUpperCase().trim() + ".txt").getAbsolutePath());
+            System.out.println("Attempted path: "
+                    + new File("Data", WellnessTracker.studentID.toUpperCase().trim() + ".txt").getAbsolutePath());
         }
     }
 
-    //AMO NI ATON NGA WAY PARA MA LOAD ANG SAVE TA
-    public static void Read()
-    {
-        // gina check if naga exist ang file sang user, if wala ga exist indi na mag load sang data 
+    // AMO NI ATON NGA WAY PARA MA LOAD ANG SAVE TA
+    public static void Read() {
+        // gina check if naga exist ang file sang user, if wala ga exist indi na mag
+        // load sang data
         File sav = new File("Data/" + WellnessTracker.studentID.toUpperCase().trim() + ".txt");
 
-        if (!sav.exists())
-        {
+        if (!sav.exists()) {
             System.out.println("\nNo data found");
             return;
         }
@@ -121,8 +115,7 @@ public class UserDataManager
 
             System.out.println("Data loaded successfully!");
 
-        }
-        catch (IOException | NumberFormatException e) {
+        } catch (IOException | NumberFormatException e) {
 
             System.out.println("Error loading data: " + e.getMessage());
 
