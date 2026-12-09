@@ -95,7 +95,7 @@ public class ManageGoals {
     }
 
     static void updateWaterGoal() {
-        System.out.print("Enter water goal in liters (0.0-20): ");
+        System.out.print("Enter water goal (0.0-20 liters): ");
         double choice = WellnessTracker.readDouble();
 
         while (choice < 0 || choice > 20) {
